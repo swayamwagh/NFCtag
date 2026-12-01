@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swayam Wagh — Portfolio</title>
+<style>
+:root{--ac:#2f5bff;--tx:#0d0d0d;--mu:#6b6b6b;--ln:#e4e4e4;--bg:#f4f4f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 18px;font-size:14px}
+.top b{font:400 20px Georgia,serif}
+.top nav{display:flex;gap:20px}
+.top nav a:hover{color:var(--ac)}
+.box{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:24px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 14px}
+.hero{position:relative;overflow:hidden;background:#0a0a0a;color:#fff;border:0;min-height:430px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:0}
+.hero .tx{padding:44px;position:relative;z-index:2}
+.hero h1{font:400 clamp(36px,6vw,58px)/1.05 Georgia,serif;margin:0 0 14px;letter-spacing:-.015em}
+.hero p{margin:0 0 20px;color:#a8a8a8;max-width:420px}
+.hero .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;border:1px solid #333;border-radius:8px;padding:7px 12px;color:#ddd}
+.hero .live i{width:7px;height:7px;background:var(--ac);border-radius:50%;box-shadow:0 0 0 4px rgba(47,91,255,.25)}
+.btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:11px 20px;border-radius:10px;font-size:14px;border:1px solid #fff;transition:.2s}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.p:hover{background:#fff;color:#000;border-color:#fff}
+.btn.g{color:#fff}.btn.g:hover{background:#fff;color:#000}
+#cv3d{position:absolute;right:0;top:0;width:55%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .2s,border-color .2s;will-change:transform}
+.tilt:hover{box-shadow:0 18px 40px -18px rgba(0,0,0,.28);border-color:#cfcfcf}
+.about p{font-size:19px;line-height:1.55;margin:0 0 14px;letter-spacing:-.005em}
+.meta{font-size:14px;color:var(--mu)}
+.acc{background:var(--ac);color:#fff;border-color:var(--ac)}
+.acc .lbl{color:rgba(255,255,255,.7)}
+.acc .big{font:400 40px/1.1 Georgia,serif;margin:6px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--tx);border-radius:8px;padding:5px 12px;font-size:14px}
+.chips span:hover{background:var(--tx);color:#fff}
+.proj{display:flex;flex-direction:column;justify-content:space-between;min-height:210px}
+.proj .n{font:400 14px Georgia,serif;color:var(--ac)}
+.proj h3{margin:8px 0 6px;font-size:18px;line-height:1.3}
+.proj p{margin:0;color:var(--mu);font-size:14px}
+.proj .f{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln);padding-top:12px}
+.proj .f u{text-decoration:none;color:var(--tx);font-size:16px;transition:.2s}
+.proj:hover .f u{color:var(--ac);transform:translate(3px,-3px)}
+.ct{display:flex;flex-direction:column;justify-content:space-between;min-height:116px;padding:18px 20px}
+.ct small{color:var(--mu);font-size:13px;word-break:break-all}
+.ct b{font-weight:600;font-size:16px;display:flex;justify-content:space-between}
+.ct:hover{background:var(--tx);color:#fff;border-color:var(--tx)}
+.ct:hover small{color:#aaa}.ct:hover b span{color:var(--ac)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+footer{text-align:center;font-size:13px;color:var(--mu);margin-top:28px}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;min-height:480px;align-items:end}
+#cv3d{width:100%;height:60%}
+.hero .tx{padding:28px}
+.c2,.c3,.c4{grid-column:span 6}
+.top nav{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tilt{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><b id="mono"></b><nav><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav></div>
+
+<section class="box hero">
+<canvas id="cv3d"></canvas>
+<div class="tx">
+<div class="live"><i></i><span id="status"></span></div>
+<h1 id="name" style="margin-top:22px"></h1>
+<p id="role"></p>
+<div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn g" id="cv" target="_blank" rel="noopener">Résumé ↓</a></div>
+</div>
+</section>
+
+<div class="grid">
+<div class="box c4 tilt rv about" id="about"><p class="lbl">About</p><p id="about-t"></p><span class="meta" id="edu"></span></div>
+<div class="box c2 tilt rv acc"><p class="lbl">Based in</p><div class="big" id="city"></div><span style="font-size:14px;opacity:.85" id="open"></span></div>
+<div class="box c6 tilt rv"><p class="lbl">Skills</p><div class="chips" id="skills"></div></div>
+</div>
+
+<p class="lbl" style="margin:34px 4px 12px" id="work">Selected projects</p>
+<div class="grid" id="projects"></div>
+
+<p class="lbl" style="margin:34px 4px 12px" id="contact">Contact</p>
+<div class="grid" id="links"></div>
+
+<footer id="foot"></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== EDIT THIS BLOCK ONLY ===== */
+const ME = {
+name: "Swayam Wagh",
+role: "AI engineer building computer-vision and generative AI projects.",
+status: "Available for internships",
+city: "Nagpur",
+open: "Open to Nagpur, Pune and Bangalore",
+about: "BTech Artificial Intelligence graduate looking for an off-campus internship where I can work on real problems, ship working products and learn from a team.",
+edu: "B.Tech, Artificial Intelligence — SVPCET, Nagpur",
+phone: "918767779807", // country code + number, no + or spaces
+email: "swayamwagh42@gmail.com",
+resume: "#",
+instagram: "_swaayaam",
+linkedin: "swayam-wagh-1", // check: copy your full ending from LinkedIn
+github: "swayamwagh",
+skills: ["Python","Computer Vision","YOLO","Flask","Generative AI","NLP","Business Intelligence","Git"],
+projects: [
+{t:"Underwater Image Enhancement and Debris Detection", d:"Enhances murky underwater images and detects marine debris and shipwrecks with YOLO11, served through a Flask app.", tags:"YOLO11 · Flask · OpenCV", url:"#"},
+{t:"Project two", d:"One or two lines on what it does and the result you got.", tags:"Python · ML", url:"#"},
+{t:"Project three", d:"A hackathon, certification or open-source contribution.", tags:"GenAI", url:"#"}
+]
+};
+/* ================================ */
+const $=id=>document.getElementById(id);
+const ini=ME.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+$("mono").textContent=ME.name;$("name").textContent=ME.name;$("role").textContent=ME.role;
+$("status").textContent=ME.status;$("city").textContent=ME.city;$("open").textContent=ME.open;
+$("about-t").textContent=ME.about;$("edu").textContent=ME.edu;$("cv").href=ME.resume;
+$("skills").innerHTML=ME.skills.map(s=>`<span>${s}</span>`).join("");
+$("projects").innerHTML=ME.projects.map((p,i)=>`<a class="box c2 tilt rv proj" href="${p.url}" target="_blank" rel="noopener"><div><span class="n">0${i+1}</span><h3>${p.t}</h3><p>${p.d}</p></div><div class="f"><span>${p.tags}</span><u>↗</u></div></a>`).join("");
+const L=[["Email",ME.email,"mailto:"+ME.email,"c3"],["WhatsApp","+"+ME.phone,"https://wa.me/"+ME.phone,"c3"],["LinkedIn","/in/"+ME.linkedin,"https://linkedin.com/in/"+ME.linkedin,"c2"],["GitHub","@"+ME.github,"https://github.com/"+ME.github,"c2"],["Instagram","@"+ME.instagram,"https://instagram.com/"+ME.instagram,"c2"]];
+$("links").innerHTML=L.map(l=>`<a class="box ${l[3]} tilt rv ct" href="${l[2]}" target="_blank" rel="noopener"><b>${l[0]}<span>↗</span></b><small>${l[1]}</small></a>`).join("");
+$("foot").textContent="© "+new Date().getFullYear()+" "+ME.name;
+document.title=ME.name+" — Portfolio";
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+
+/* 3D tilt on cards (mouse only) */
+if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+document.querySelectorAll(".tilt").forEach(el=>{
+el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.transform=`perspective(800px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-3px)`});
+el.addEventListener("mouseleave",()=>el.style.transform="");
+});
+}
+
+/* 3D hero: wireframe core + node network */
+try{
+const cv=$("cv3d"),T=THREE;
+const rd=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.1,100);cam.position.z=6;
+const AC=0x2f5bff,g=new T.Group();sc.add(g);
+const ico=new T.LineSegments(new T.WireframeGeometry(new T.IcosahedronGeometry(1.9,1)),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.28}));g.add(ico);
+const core=new T.LineSegments(new T.WireframeGeometry(new T.OctahedronGeometry(.95,0)),new T.LineBasicMaterial({color:AC}));g.add(core);
+const N=90,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){const u=Math.random()*2-1,a=Math.random()*6.283,r=2.5+Math.random()*.9,s=Math.sqrt(1-u*u);pos[i*3]=r*s*Math.cos(a);pos[i*3+1]=r*u;pos[i*3+2]=r*s*Math.sin(a)}
+const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pos,3));
+const pts=new T.Points(pg,new T.PointsMaterial({color:AC,size:.07}));g.add(pts);
+let mx=0,my=0;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(fit).observe(cv);fit();
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function loop(){
+if(!still){ico.rotation.y+=.0035;ico.rotation.x+=.0015;core.rotation.y-=.008;core.rotation.z+=.004;pts.rotation.y+=.0012}
+g.rotation.x+=((my*.7)-g.rotation.x)*.05;g.rotation.y+=((mx*.9)-g.rotation.y)*.05;
+rd.render(sc,cam);requestAnimationFrame(loop);
+})();
+}catch(e){cv3d.style.display="none"}
+</script>
+</body>
+</html>
